@@ -31,7 +31,7 @@ try {
 }
 ```
 
-# Sample response #
+## Serialized request ##
 
 ```
 #!xml

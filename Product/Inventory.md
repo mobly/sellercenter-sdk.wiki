@@ -1,9 +1,7 @@
 # Sample request #
 
-
 ```
 #!php
-
 <?php
 
 require_once 'vendor/autoload.php';
@@ -17,37 +15,28 @@ $factory = new \SellerCenter\SDK\Common\ClientFactory();
 /* @var SellerCenter\SDK\Product\ProductClient $client */
 $client = $factory->create($config);
 
-$price = new \SellerCenter\SDK\Product\Price();
-$price->setSellerSku('ABC123MOB');
-$price->setPrice(123.99);
-$price->setSalePrice(99.99);
-$price->setSaleStartDate(new DateTime());
-$endDate = new DateTime();
-$endDate->add(DateInterval::createFromDateString('30 days'));
-$price->setSaleEndDate($endDate);
+$product = new \SellerCenter\SDK\Product\Product();
+$product->setSellerSku('ABC123MOB');
+$product->setQuantity(500);
 
 try {
     header('Content-Type: application/xml');
-    echo $client->price($price);
+    echo $client->inventory($product);
 } catch (\SellerCenter\SDK\Common\Exception\SdkException $e) {
     header('Content-Type: text/plain');
     echo $e->getTraceAsString();
 }
 ```
 
-# Sample response #
-
+## Serialized request ##
 
 ```
 #!xml
 
 <Request>
-    <Price>
+    <Product>
         <SellerSku>ABC123MOB</SellerSku>
-        <Price>123.99</Price>
-        <SalePrice>99.99</SalePrice>
-        <SaleFromDate>2014-12-04T10:44:48-0200</SaleFromDate>
-        <SaleToDate>2015-01-03T10:44:48-0200</SaleToDate>
-    </Price>
+        <Quantity>500</Quantity>
+    </Product>
 </Request>
 ```
