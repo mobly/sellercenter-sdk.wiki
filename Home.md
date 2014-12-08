@@ -11,7 +11,7 @@ Here you can check sample requests for the different API scopes.
 * [Image](Product/Image) - Performs upload of product images
 * [Inventory](Product/Inventory) - Performs inventory (stock) updates
 * [Price](Product/Price) - Performs price updates, including rebates
-* [ProductAdd](Product/ProductAdd) - Performs product insertions
+* [ProductCreate](Product/ProductCreate) - Performs product insertions
 * [ProductRemove](Product/ProductRemove) - Performs product removals
 * [ProductUpdate](Product/ProductUpdate) - Performs product updates
 
