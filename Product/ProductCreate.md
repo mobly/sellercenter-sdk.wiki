@@ -45,7 +45,7 @@ $product->setQuantity(500);
 
 try {
     header('Content-Type: application/xml');
-    echo $client->productAdd($product);
+    echo $client->productCreate($product);
 } catch (\SellerCenter\SDK\Common\Exception\SdkException $e) {
     header('Content-Type: text/plain');
     echo $e->getTraceAsString();
