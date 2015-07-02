@@ -1,19 +1,15 @@
-# Sample request #
+# Product / ProductRemove
 
-```
-#!php
-<?php
+## Sample request
 
-require_once 'vendor/autoload.php';
-
+```php
 $config = [
     'store' => 'mobly',
     'environment' => 'staging',
-    'service' => 'product'
 ];
-$factory = new \SellerCenter\SDK\Common\ClientFactory();
+
 /* @var SellerCenter\SDK\Product\ProductClient $client */
-$client = $factory->create($config);
+$client = \SellerCenter\SDK\Sdk::getProduct($config);
 
 $collection = new \SellerCenter\SDK\Product\ProductCollection();
 
@@ -30,19 +26,16 @@ $product3->setSellerSku('ABC789MOB');
 $collection->add($product3);
 
 try {
-    header('Content-Type: application/xml');
-    echo $client->productRemove($collection);
+    $result = $client->productRemove($collection);
 } catch (\SellerCenter\SDK\Common\Exception\SdkException $e) {
     header('Content-Type: text/plain');
     echo $e->getTraceAsString();
 }
 ```
 
-## Serialized request ##
+## Serialized request
 
-```
-#!xml
-
+```xml
 <Request>
     <Product>
         <SellerSku>ABC123MOB</SellerSku>

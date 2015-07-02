@@ -1,19 +1,15 @@
-# Sample request #
+# Product / Image
 
-```
-#!php
-<?php
+## Sample request
 
-require_once 'vendor/autoload.php';
-
+```php
 $config = [
     'store' => 'mobly',
     'environment' => 'staging',
-    'service' => 'product'
 ];
-$factory = new \SellerCenter\SDK\Common\ClientFactory();
+
 /* @var SellerCenter\SDK\Product\ProductClient $client */
-$client = $factory->create($config);
+$client = \SellerCenter\SDK\Sdk::getProduct($config);
 
 $image = new \SellerCenter\SDK\Product\ProductImage();
 $image->setSellerSku('ABC123MOB');
@@ -23,19 +19,16 @@ $image->getImages()->add(new \SellerCenter\SDK\Product\ImageUri('http://www.mobl
 $image->getImages()->add(new \SellerCenter\SDK\Product\ImageUri('http://www.mobly.com.br/prod-3.jpg'));
 
 try {
-    header('Content-Type: application/xml');
-    echo $client->image($image);
+    $result = $client->image($image);
 } catch (\SellerCenter\SDK\Common\Exception\SdkException $e) {
     header('Content-Type: text/plain');
     echo $e->getTraceAsString();
 }
 ```
 
-## Serialized request ##
+## Serialized request
 
-```
-#!xml
-
+```xml
 <Request>
     <ProductImage>
         <SellerSku>ABC123MOB</SellerSku>
